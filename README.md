@@ -1,4 +1,3 @@
-# Guess-Who-s-Lying-A-Level-Based-Deduction-Game
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A0E16,60:1B2536,100:3A2F1B&height=170&section=header&text=GUESS%20WHO'S%20LYING&fontSize=46&fontColor=D8B25E&fontAlign=50&fontAlignY=42&desc=A%20level-based%20deduction%20game&descSize=18&descColor=8F9BAD&descAlignY=66" width="100%" alt="Guess Who's Lying">
 </p>
@@ -171,10 +170,6 @@ The question budget also tightens as levels rise, so later cases reward careful,
 ## 🏗️ Architecture
 
 The game is built as a single inheritance stack of screens, plus a separate engine and a set of reusable visual components.
-
-<p align="center">
-  <img src="screenshots/system-architecture.png" width="90%" alt="Guess Who's Lying system architecture">
-</p>
 
 ```text
 GameState          shared state, navigation, HUD
