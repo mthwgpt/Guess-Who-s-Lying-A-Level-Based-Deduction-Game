@@ -20,22 +20,24 @@
 └──────────────────────────────────────────────────────────────┘
 ```
 
+<a id="case-index"></a>
 ## 🗂️ Case Index
 
 | # | Section | What's inside |
 |:-:|---|---|
-| 01 | [Briefing](#-briefing) | What the game is |
-| 02 | [Standing Orders](#-standing-orders) | The rules, scoring and lives |
-| 03 | [Solve a Case](#-try-it-solve-a-case-on-paper) | A mini-case you can crack right here |
-| 04 | [The Engine](#-the-engine) | How every case is generated and proven fair |
-| 05 | [Escalation Ladder](#-escalation-ladder) | How difficulty grows across 100 levels |
-| 06 | [Architecture](#-architecture) | How the code fits together |
-| 07 | [Open the Case](#-open-the-case) | Compile and run in three commands |
-| 08 | [Open Investigations](#-open-investigations) | Roadmap |
-| 09 | [Personnel](#-personnel) | The team |
+| 01 | [Briefing](#briefing) | What the game is |
+| 02 | [Standing Orders](#standing-orders) | The rules, scoring and lives |
+| 03 | [Solve a Case](#solve-a-case) | A mini-case you can crack right here |
+| 04 | [The Engine](#engine) | How every case is generated and proven fair |
+| 05 | [Escalation Ladder](#escalation-ladder) | How difficulty grows across 100 levels |
+| 06 | [Architecture](#architecture) | How the code fits together |
+| 07 | [Open the Case](#open-the-case) | Compile and run in three commands |
+| 08 | [Open Investigations](#open-investigations) | Roadmap |
+| 09 | [Personnel](#personnel) | The team |
 
 ---
 
+<a id="briefing"></a>
 ## 📂 Briefing
 
 A sapphire vanishes from a museum gala. A merger memo leaks to a reporter. A wedding cake collapses an hour before the reception.
@@ -48,6 +50,7 @@ Guess Who's Lying is a desktop puzzle game written in plain Java Swing. It has *
 
 ---
 
+<a id="standing-orders"></a>
 ## 📜 Standing Orders
 
 > **Order 1. Every case has exactly one liar.**
@@ -75,6 +78,7 @@ Unused questions are worth money, so ask only what you need.
 
 ---
 
+<a id="solve-a-case"></a>
 ## 🔍 Try It: Solve a Case on Paper
 
 Here is a small case written the way the game would present it. You have everything you need, so try it before opening the envelope.
@@ -122,6 +126,7 @@ This is the same chain of reasoning the game expects on every level, with more s
 
 ---
 
+<a id="engine"></a>
 ## ⚙️ The Engine
 
 Cases are never hand-written. Each one is generated from a random seed, then **proven solvable** before you see it.
@@ -147,6 +152,7 @@ java -cp out guesswholying.GuessWhosLying --selftest
 
 ---
 
+<a id="escalation-ladder"></a>
 ## 📈 Escalation Ladder
 
 | Levels | Suspects | Evidence | What changes |
@@ -167,6 +173,7 @@ The question budget also tightens as levels rise, so later cases reward careful,
 
 ---
 
+<a id="architecture"></a>
 ## 🏗️ Architecture
 
 The game is built as a single inheritance stack of screens, plus a separate engine and a set of reusable visual components.
@@ -197,7 +204,6 @@ GameState          shared state, navigation, HUD
 .
 ├── GuessWhosLying.java        entry point
 ├── GameState.java
-├── ProgressStore.java
 ├── MenuScreens.java
 ├── BriefingScreen.java
 ├── InterrogationScreen.java
@@ -224,6 +230,7 @@ GameState          shared state, navigation, HUD
 
 ---
 
+<a id="open-the-case"></a>
 ## 🚪 Open the Case
 
 You only need a **JDK (11 or newer)** and **Git**. There is no database, server or external library.
@@ -252,6 +259,7 @@ The game opens in its own window. Enter a detective name, pick a level and start
 
 ---
 
+<a id="open-investigations"></a>
 ## 🧷 Open Investigations
 
 - [ ] More mystery scenarios
@@ -262,6 +270,7 @@ The game opens in its own window. Enter a detective name, pick a level and start
 
 ---
 
+<a id="personnel"></a>
 ## 🕴️ Personnel
 
 | Agent | GitHub |
