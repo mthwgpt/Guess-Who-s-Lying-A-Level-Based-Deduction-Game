@@ -147,7 +147,7 @@ The check lives in `GameEngine.candidates()`. For every suspect, it asks: *if th
 Want proof? Run the built-in self-test. It generates 20 random cases for each of the 100 levels and reports any that are ambiguous or unsolvable.
 
 ```bash
-java -cp out guesswholying.GuessWhosLying --selftest
+java -cp out guesswholying.Main --selftest
 ```
 
 ---
@@ -176,7 +176,42 @@ The question budget also tightens as levels rise, so later cases reward careful,
 <a id="architecture"></a>
 ## 🏗️ Architecture
 
-The game is built as a single inheritance stack of screens, plus a separate engine and a set of reusable visual components.
+The code is split into packages by responsibility. Dependencies only point downward, so the engine never touches Swing screens.
+
+```text
+src/guesswholying/
+├── Main.java                  entry point (--selftest runs the solver check)
+├── engine/                    generate, verify and describe cases
+│   ├── GameEngine.java
+│   ├── Case.java
+│   ├── Scenario.java
+│   ├── ScenarioData.java
+│   └── SelfTest.java
+├── suspects/                  randomized faces drawn with Java2D
+│   ├── Traits.java
+│   ├── Mood.java
+│   ├── Portrait.java
+│   └── PortraitPainter.java
+├── ui/                        colors, fonts and custom Swing components
+│   ├── Theme.java
+│   ├── UiKit.java
+│   ├── Screen.java
+│   ├── Paper.java
+│   └── Btn.java
+├── model/
+│   └── PlayerScore.java       leaderboard row
+└── screens/                   the game window and every screen
+    ├── GameState.java
+    ├── ProgressStore.java
+    ├── MenuScreens.java
+    ├── BriefingScreen.java
+    ├── InterrogationScreen.java
+    ├── ResultScreens.java
+    ├── GameFlow.java
+    └── GuessWhosLying.java
+```
+
+The screens package is a single inheritance stack, each layer adding one part of the game:
 
 ```text
 GameState          shared state, navigation, HUD
@@ -186,47 +221,10 @@ GameState          shared state, navigation, HUD
               └─ InterrogationScreen   suspects, questions, case file
                   └─ ResultScreens       verdict and game over
                       └─ GameFlow            start run, new case, quit
-                          └─ GuessWhosLying      entry point
+                          └─ GuessWhosLying      game window
 ```
 
-| Layer | Classes | Role |
-|---|---|---|
-| **Engine** | `GameEngine`, `Case`, `Scenario`, `ScenarioData` | Generate, verify and describe cases |
-| **Suspects** | `Traits`, `Mood`, `Portrait`, `PortraitPainter` | Randomized faces drawn with Java2D |
-| **UI kit** | `Theme`, `UiKit`, `Screen`, `Paper`, `Btn` | Colors, fonts and custom Swing components |
-| **Data** | `PlayerScore` | Leaderboard entries |
-
-<details>
-<summary><strong>📁 Repository layout</strong></summary>
-<br>
-
-```text
-.
-├── GuessWhosLying.java        entry point
-├── GameState.java
-├── MenuScreens.java
-├── BriefingScreen.java
-├── InterrogationScreen.java
-├── ResultScreens.java
-├── GameFlow.java
-├── GameEngine.java
-├── Case.java
-├── Scenario.java
-├── ScenarioData.java
-├── Traits.java
-├── Mood.java
-├── Portrait.java
-├── PortraitPainter.java
-├── PlayerScore.java
-├── Theme.java
-├── UiKit.java
-├── Screen.java
-├── Paper.java
-├── Btn.java
-└── README.md
-```
-
-</details>
+Progress and the leaderboard are saved to `~/.guesswholying/`.
 
 ---
 
@@ -238,8 +236,8 @@ You only need a **JDK (11 or newer)** and **Git**. There is no database, server 
 ```bash
 git clone https://github.com/mthwgpt/Guess-Who-s-Lying-A-Level-Based-Deduction-Game.git
 cd Guess-Who-s-Lying-A-Level-Based-Deduction-Game
-javac -d out *.java
-java -cp out guesswholying.GuessWhosLying
+./build.sh
+./run.sh
 ```
 
 The game opens in its own window. Enter a detective name, pick a level and start questioning.
@@ -250,8 +248,7 @@ The game opens in its own window. Enter a detective name, pick a level and start
 
 | Problem | Fix |
 |---|---|
-| `cannot find symbol: class ProgressStore` | Make sure `ProgressStore.java` is in the folder before compiling. |
-| `Could not find or load main class` | Run from the project root and use the full name `guesswholying.GuessWhosLying`. |
+| `Could not find or load main class` | Run from the project root with `./run.sh`, or `java -cp out guesswholying.Main`. |
 | `javac` is not recognized | Install a JDK and add it to your `PATH`. |
 | Window looks cramped | The minimum size is 1020 × 720. Maximize it or use a larger display. |
 
